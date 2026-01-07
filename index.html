@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIRITO - 潮玩UI设计师 | 7年经验</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF2E7A; /* 潮玩粉 */
+            --secondary: #00E0FF; /* 电子蓝 */
+            --dark: #1A1A2E; /* 深空黑 */
+            --light: #F8F9FA;
+            --accent: #FFC107; /* 荧光黄 */
+            --gray: #6C757D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 46, 122, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 224, 255, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            font-weight: 300;
+        }
+        
+        .experience-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), #FF6B9D);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 46, 122, 0.3);
+        }
+        
+        /* 区域通用样式 */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        /* 关于我 */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 46, 122, 0.1);
+        }
+        
+        .skill-item i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* 项目展示 */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .project-img {
+            height: 220px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .project-info {
+            padding: 1.8rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1rem 0;
+        }
+        
+        .tag {
+            background: rgba(0, 224, 255, 0.15);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* 设计流程 */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 5%;
+            width: 90%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 0;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: var(--dark);
+            padding: 0 1rem;
+            width: 20%;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* 页脚 */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4rem 5% 2rem;
+            margin-top: 5rem;
+            text-align: center;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        
+        .contact-links a {
+            color: var(--light);
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+        
+        .contact-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .process-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3rem;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .step {
+                width: 45%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step {
+                width: 100%;
+            }
+        }
+        
+        /* 潮玩风格装饰元素 */
+        .graffiti {
+            position: absolute;
+            font-size: 10rem;
+            font-weight: 900;
+            opacity: 0.03;
+            color: var(--primary);
+            z-index: 0;
+            user-select: none;
+        }
+        
+        .graffiti-1 {
+            top: 15%;
+            right: 5%;
+            transform: rotate(15deg);
+        }
+        
+        .graffiti-2 {
+            bottom: 10%;
+            left: 5%;
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#home" class="logo">KIRITO.UI</a>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#about">关于我</a>
+            <a href="#projects">项目作品</a>
+            <a href="#process">设计流程</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="graffiti graffiti-1">TOY</div>
+        <div class="graffiti graffiti-2">DESIGN</div>
+        
+        <div class="hero-content">
+            <div class="experience-badge">7年UI/UX设计经验</div>
+            <h1>专注<span class="gradient-text">潮玩与IP</span><br>数字化体验设计</h1>
+            <p class="tagline">将街头文化、艺术潮流与数字交互融合，创造有灵魂的视觉体验</p>
+            <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 2rem; opacity: 0.9;">
+                我是Kirito，资深UI/UX设计师。过去7年深耕潮玩、盲盒及IP衍生品数字化领域，服务过12+知名潮玩品牌，擅长将实体潮玩的设计语言转化为令人惊艳的数字界面体验。
+            </p>
+            <a href="#projects" class="btn">查看我的作品 <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="section" id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>用代码与像素塑造潮玩新宇宙</h3>
+                <p>
+                    自2017年踏入潮玩行业，我从<span class="highlight">初级视觉设计师</span>成长为能够独立负责品牌全链路数字化体验的<span class="highlight">设计负责人</span>。
+                </p>
+                <p>
+                    我坚信好的潮玩UI设计不仅是视觉吸引，更需要传达IP的<span class="highlight">故事性与收藏价值</span>。擅长运用大胆色彩、动态图形和微交互，在数字界面中复刻拆盲盒的惊喜感。
+                </p>
+                <p>
+                    合作过的品牌包括<span class="highlight">泡泡玛特、52TOYS、寻找独角兽</span>等，主导设计过从电商购买、AR互动到社区分享的全流程用户体验。
+                </p>
+                
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i class="fas fa-palette"></i>
+                        <h4>潮玩视觉设计</h4>
+                        <p>IP形象数字化、色彩系统、动效设计</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>交互原型</h4>
+                        <p>Figma、ProtoPie、Principle</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-cube"></i>
+                        <h4>3D与AR</h4>
+                        <p>Spline、Blender、ARKit集成</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h4>电商体验</h4>
+                        <p>转化优化、收藏动线、盲盒模拟</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-users"></i>
+                        <h4>用户研究</h4>
+                        <p>潮玩用户画像、收藏心理、社区分析</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-code"></i>
+                        <h4>前端实现</h4>
+                        <p>HTML/CSS/JS、React、Three.js</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>设计哲学</h3>
+                <p style="margin-bottom: 1.5rem;">
+                    <span class="highlight">1. 情感化优先</span>：潮玩的核心是情感连接，每个交互细节都应激发用户的收藏欲望与情感共鸣。
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    <span class="highlight">2. 惊喜感植入</span>：将实体潮玩的"隐藏款"概念融入数字产品，通过动效、彩蛋创造持续的新鲜感。
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    <span class="highlight">3. 文化融合</span>：深度理解街头艺术、复古未来主义等潮流文化，使其转化为独特的视觉语言。
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    <span class="highlight">4. 商业闭环</span>：设计始终服务于商业目标，提升转化率、用户粘性和IP价值。
+                </p>
+                
+                <h3 style="margin-top: 3rem;">核心数据</h3>
+                <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">40+</div>
+                        <div>潮玩项目</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--secondary);">12+</div>
+                        <div>合作品牌</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">3.2X</div>
+                        <div>平均转化提升</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目作品 -->
+    <section class="section" id="projects" style="background: rgba(0, 0, 0, 0.3);">
+        <h2 class="section-title">精选项目</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #FF2E7A, #9C1DE7);">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div class="project-info">
+                    <h3>POP MART 虚拟盲盒平台</h3>
+                    <p>为泡泡玛特设计的线上虚拟拆盒体验，融合AR预览、社交分享与数字藏品功能。</p>
+                    <div class="project-tags">
+                        <span class="tag">App设计</span>
+                        <span class="tag">AR交互</span>
+                        <span class="tag">电商转化</span>
+                    </div>
+                    <p><strong>成果</strong>：上线后用户留存提升65%，客单价增加40%。</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #00E0FF, #00B8FF);">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="project-info">
+                    <h3>52TOYS 机甲潮玩社区</h3>
+                    <p>机甲主题潮玩爱好者社区，包含3D模型展示、改装工具与玩家交易系统。</p>
+                    <div class="project-tags">
+                        <span class="tag">社区设计</span>
+                        <span class="tag">3D展示</span>
+                        <span class="tag">用户生成内容</span>
+                    </div>
+                    <p><strong>成果</strong>：3个月内聚集10万+核心用户，日均发帖量5000+。</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #FFC107, #FF8C00);">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="project-info">
+                    <h3>寻找独角兽 限量发售系统</h3>
+                    <p>针对限量款潮玩抢购场景设计的反作弊高并发系统UI，峰值支持每秒10万次请求。</p>
+                    <div class="project-tags">
+                        <span class="tag">高并发UI</span>
+                        <span class="tag">反作弊机制</span>
+                        <span class="tag">抢购体验</span>
+                    </div>
+                    <p><strong>成果</strong>：发售成功率99.8%，机器人请求拦截率95%。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 设计流程 -->
+    <section class="section" id="process">
+        <h2 class="section-title">设计流程</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.2rem;">
+            经过7年实践，我形成了适用于潮玩数字化产品的独特设计方法论，确保从IP理解到商业落地的全链路品质。
+        </p>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>IP深度解构</h3>
+                <p>与IP创作者沟通，解构角色背景、世界观与核心情感，提取关键视觉基因。</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>潮玩用户洞察</h3>
+                <p>分析收藏者心理、购买动机与社群行为，建立精准用户画像与旅程地图。</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>惊喜感设计</h3>
+                <p>将"隐藏款"、"彩蛋"概念融入交互流程，设计多层级的惊喜体验。</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>视觉语言转化</h3>
+                <p>将实体潮玩的质感、色彩与形态转化为数字界面元素，建立设计系统。</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>数据验证迭代</h3>
+                <p>通过A/B测试、用户反馈与行为数据持续优化，确保商业目标达成。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <footer id="contact">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">寻找潮玩数字化的合作伙伴？</h2>
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 2rem; opacity: 0.9;">
+            如果你有潮玩、盲盒或IP衍生品数字化的项目需求，无论是全新产品打造还是现有体验优化，我都很乐意与你聊聊。
+        </p>
+        
+        <a href="mailto:hello@kirito-ui.com" class="btn" style="margin-bottom: 3rem;">
+            <i class="fas fa-paper-plane"></i> 发送邮件联系我
+        </a>
+        
+        <div class="contact-links">
+            <a href="https://dribbble.com" target="_blank"><i class="fab fa-dribbble"></i></a>
+            <a href="https://behance.net" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://figma.com" target="_blank"><i class="fab fa-figma"></i></a>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 KIRITO.UI - 专注潮玩数字化体验设计 | 本作品集仅展示部分项目，更多案例欢迎当面交流</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">HTML/CSS/JS实现 | 响应式设计 | 一键部署支持</p>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.98)';
+                navbar.style.padding = '0.8rem 5%';
+            } else {
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+                navbar.style.padding = '1.2rem 5%';
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 项目卡片悬停效果增强
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // 控制台欢迎信息
+        console.log('%c🎨 KIRITO.UI 作品集 %c\n潮玩数字化体验专家 | 7年设计经验', 
+            'color: #FF2E7A; font-size: 16px; font-weight: bold;', 
+            'color: #00E0FF; font-size: 14px;');
+    </script>
+</body>
+</html>
